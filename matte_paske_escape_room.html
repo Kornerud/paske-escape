@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matte-escape room – Påske</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #fff7e8 0%, #fefcf6 100%);
+      color: #2f2a24;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      margin-top: 24px;
+      border: 3px solid #f7ddb4;
+    }
+    h1, h2 {
+      margin-top: 0;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+    .level {
+      display: none;
+    }
+    .level.active {
+      display: block;
+    }
+    .emoji {
+      font-size: 2rem;
+    }
+    .question {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin: 18px 0;
+    }
+    .hint {
+      background: #fff4cc;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      border: 2px solid #d8d8d8;
+      margin-bottom: 12px;
+    }
+    button {
+      border: none;
+      background: #ffb84d;
+      color: #2f2a24;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ffaa1d;
+    }
+    .message {
+      margin-top: 12px;
+      min-height: 24px;
+      font-weight: bold;
+    }
+    .success { color: #1e8a3f; }
+    .error { color: #c53b2f; }
+    .eggs {
+      font-size: 2rem;
+      line-height: 1.8;
+      letter-spacing: 4px;
+    }
+    .code-box {
+      font-size: 2rem;
+      font-weight: bold;
+      background: #fff4cc;
+      padding: 16px;
+      border-radius: 16px;
+      text-align: center;
+      margin: 16px 0;
+      letter-spacing: 4px;
+    }
+    .small {
+      color: #5b5349;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card level active" id="start">
+      <h1>🐣 Matte-escape room: Påskemysteriet</h1>
+      <p class="subtitle">
+        Påskeharen har mistet nøkkelen til eggkurven. For å finne den må elevene løse matteoppgaver.
+        Hver gang de svarer riktig, går de videre til neste oppgave.
+      </p>
+      <p class="subtitle"><strong>Passer for 1.–2. trinn.</strong></p>
+      <button onclick="showLevel(1)">Start spillet</button>
+    </div>
+
+    <div class="card level" id="level1">
+      <h2>🔐 Lås 1</h2>
+      <div class="hint">Hvor mange egg ser du?</div>
+      <div class="eggs">🥚 🥚 🥚 🥚 🥚 🥚</div>
+      <div class="question">Skriv tallet:</div>
+      <input id="answer1" type="text" inputmode="numeric" placeholder="Skriv svaret her" />
+      <button onclick="checkAnswer(1, '6')">Sjekk svar</button>
+      <div class="message" id="message1"></div>
+    </div>
+
+    <div class="card level" id="level2">
+      <h2>🔐 Lås 2</h2>
+      <div class="hint">Regn ut stykket.</div>
+      <div class="question">3 + 4 = ?</div>
+      <input id="answer2" type="text" inputmode="numeric" placeholder="Skriv svaret her" />
+      <button onclick="checkAnswer(2, '7')">Sjekk svar</button>
+      <div class="message" id="message2"></div>
+    </div>
+
+    <div class="card level" id="level3">
+      <h2>🔐 Lås 3</h2>
+      <div class="hint">Noen egg blir borte.</div>
+      <div class="question">9 − 5 = ?</div>
+      <input id="answer3" type="text" inputmode="numeric" placeholder="Skriv svaret her" />
+      <button onclick="checkAnswer(3, '4')">Sjekk svar</button>
+      <div class="message" id="message3"></div>
+    </div>
+
+    <div class="card level" id="level4">
+      <h2>🔐 Lås 4</h2>
+      <div class="hint">Hvilket tall mangler?</div>
+      <div class="question">5 + __ = 8</div>
+      <input id="answer4" type="text" inputmode="numeric" placeholder="Skriv svaret her" />
+      <button onclick="checkAnswer(4, '3')">Sjekk svar</button>
+      <div class="message" id="message4"></div>
+    </div>
+
+    <div class="card level" id="level5">
+      <h2>🔐 Lås 5</h2>
+      <div class="hint">Hvilket tall er størst?</div>
+      <div class="question">6 &nbsp;&nbsp; 9 &nbsp;&nbsp; 4</div>
+      <input id="answer5" type="text" inputmode="numeric" placeholder="Skriv svaret her" />
+      <button onclick="checkAnswer(5, '9')">Sjekk svar</button>
+      <div class="message" id="message5"></div>
+    </div>
+
+    <div class="card level" id="finish">
+      <h2>🎉 Gratulerer!</h2>
+      <p>Dere fant nøkkelen til eggkurven og løste påskemysteriet.</p>
+      <p>Alle svarene samlet blir den hemmelige koden:</p>
+      <div class="code-box">67439</div>
+      <p class="small">Tips til lærer: Du kan endre spørsmål og svar direkte i koden.</p>
+      <button onclick="restartGame()">Spill igjen</button>
+    </div>
+  </div>
+
+  <script>
+    function hideAllLevels() {
+      document.querySelectorAll('.level').forEach(level => level.classList.remove('active'));
+    }
+
+    function showLevel(levelNumber) {
+      hideAllLevels();
+      const level = document.getElementById(levelNumber === 0 ? 'start' : 'level' + levelNumber);
+      if (level) level.classList.add('active');
+    }
+
+    function checkAnswer(levelNumber, correctAnswer) {
+      const input = document.getElementById('answer' + levelNumber);
+      const message = document.getElementById('message' + levelNumber);
+      const userAnswer = input.value.trim();
+
+      if (userAnswer === correctAnswer) {
+        message.textContent = 'Riktig! Du går videre 🎉';
+        message.className = 'message success';
+
+        setTimeout(() => {
+          if (levelNumber < 5) {
+            showLevel(levelNumber + 1);
+          } else {
+            hideAllLevels();
+            document.getElementById('finish').classList.add('active');
+          }
+        }, 700);
+      } else {
+        message.textContent = 'Ikke riktig helt ennå. Prøv igjen 😊';
+        message.className = 'message error';
+      }
+    }
+
+    function restartGame() {
+      ['1','2','3','4','5'].forEach(n => {
+        document.getElementById('answer' + n).value = '';
+        document.getElementById('message' + n).textContent = '';
+        document.getElementById('message' + n).className = 'message';
+      });
+      hideAllLevels();
+      document.getElementById('start').classList.add('active');
+    }
+  </script>
+</body>
+</html>
